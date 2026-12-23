@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="FeesExplained: free eBay, Etsy and Shopify fee and profit calculators for US sellers. Exact fee bases, dated official sources and a payout gap diagnostic. No account, no email, no cookies — calculations run in your browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://feesexplained.com/">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://feesexplained.com/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FeesExplained">
+<meta property="og:title" content="FeesExplained — eBay, Etsy &amp; Shopify fees, explained">
+<meta property="og:description" content="Free seller fee and profit calculators with exact fee bases, dated official sources and a payout gap diagnostic. No account, no email, no cookies.">
+<meta property="og:url" content="https://feesexplained.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FeesExplained — eBay, Etsy &amp; Shopify fees, explained">
+<meta name="twitter:description" content="Free seller fee and profit calculators with exact fee bases, dated official sources and a payout gap diagnostic.">
+<link rel="icon" href="data:,">
+<title>FeesExplained — eBay, Etsy &amp; Shopify fee calculators</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"FeesExplained","url":"https://feesexplained.com/","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free eBay, Etsy and Shopify fee and profit calculators for US sellers, with dated official sources and a payout gap diagnostic.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --ink:#10243e; --muted:#52657c;
+  --navy:#0f2a44; --navy2:#163a5e; --amber:#f2a007; --amber-ink:#7a5200;
+  --green:#177245; --red:#b3261e; --line:#d7e0ea;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1622; --surface:#122335; --ink:#eaf1f8; --muted:#a7b8c9;
+    --navy:#0a1e33; --navy2:#12314f; --line:#24405c;
+    --green:#4cc38a; --red:#ff8a80; --amber-ink:#ffd166; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{min-height:44px;font:inherit}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+
+header.site{background:var(--navy);color:#fff}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding-top:14px;padding-bottom:14px}
+.logo{font-weight:900;font-size:1.4rem;letter-spacing:-.02em;text-decoration:none}
+.logo span{color:var(--amber)}
+nav.main{display:flex;flex-wrap:wrap;gap:2px 20px;margin-left:auto}
+nav.main a{color:#d7e4f2;text-decoration:none;font-weight:600;padding:8px 2px}
+nav.main a:hover{color:#fff}
+
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:38px 0 44px}
+.hero h1{font-size:clamp(1.85rem,5.2vw,3.1rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 14px;max-width:17em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p{color:#c9d9ea;font-size:1.07rem;max-width:40em;margin:0 0 22px}
+.cta{display:inline-block;background:var(--amber);color:#231a00;font-weight:900;text-decoration:none;padding:13px 24px;border-radius:999px}
+.cta.ghost{background:transparent;color:#fff;border:2px solid #5b7b9c;margin-left:10px}
+@media(max-width:560px){.cta.ghost{margin-left:0;margin-top:10px}}
+.trust{display:flex;flex-wrap:wrap;gap:8px 26px;margin:26px 0 0;padding:0;color:#a9c0d8;font-size:.95rem;font-weight:600}
+.trust li{list-style:none}
+.trust li::before{content:"✓ ";color:var(--amber);font-weight:900}
+
+section{padding:42px 0 6px}
+h2{font-size:clamp(1.45rem,3.6vw,2rem);letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px;max-width:46em}
+
+/* calculator */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.seg button{border:2px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg .seglabel{align-self:center;font-weight:800;color:var(--muted);font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;margin-right:2px}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+@media(max-width:820px){.calc{grid-template-columns:1fr;padding:18px}}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:5px}
+.field .hint{font-weight:400;color:var(--muted);font-size:.84rem}
+.inputrow{display:flex;align-items:center;gap:8px}
+.inputrow .unit{color:var(--muted);font-weight:700}
+.field input,.field select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;
+  background:var(--bg);color:var(--ink);font-size:1.02rem}
+.field input{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.field input:focus,.field select:focus{outline:3px solid var(--amber);outline-offset:1px;border-color:transparent}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+details.adv{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0 14px}
+details.adv summary{font-weight:800;cursor:pointer;padding:6px 0}
+.plat-opts{border-top:2px dashed var(--line);padding-top:16px;margin-top:4px}
+.plat-opts h3{margin:0 0 12px;font-size:1rem}
+.result{background:var(--navy);color:#fff;border-radius:var(--radius);padding:24px;align-self:start;position:sticky;top:14px}
+@media(max-width:820px){.result{position:static}}
+.result .label{color:#a9c0d8;font-weight:700;font-size:.88rem;text-transform:uppercase;letter-spacing:.06em}
+.result .big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:clamp(2rem,6vw,2.9rem);line-height:1.1;margin:4px 0}
+.result .big.pos{color:#5ee0a0}.result .big.neg{color:#ff9d94}
+.result dl{display:grid;grid-template-columns:1fr auto;gap:7px 16px;margin:16px 0 0;font-size:.97rem}
+.result dt{color:#c9d9ea}.result dd{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;text-align:right}
+.result h3{margin:20px 0 4px;font-size:.95rem;color:var(--amber)}
+.result .lines{margin:0;padding:0;list-style:none;font-size:.93rem}
+.result .lines li{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.result .lines .amt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;white-space:nowrap}
+.result .lines small{display:block;color:#a9c0d8;font-weight:400}
+.verdict{margin-top:16px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.09);font-weight:600}
+.exportrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.exportrow button{background:transparent;color:#fff;border:2px solid #5b7b9c;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer}
+.exportrow button:hover{border-color:var(--amber);color:var(--amber)}
+[hidden]{display:none!important}
+
+/* comparison */
+.cmpgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+@media(max-width:860px){.cmpgrid{grid-template-columns:1fr}}
+.cmpcard{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:20px}
+.cmpcard.winner{border-color:var(--green)}
+.cmpcard h3{margin:0 0 2px;font-size:1.15rem}
+.cmpcard .win{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:.8rem;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.cmpcard .per{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:1.7rem;margin:8px 0 2px}
+.cmpcard dl{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin:12px 0 0;font-size:.94rem}
+.cmpcard dt{color:var(--muted)}.cmpcard dd{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;text-align:right}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+@media(max-width:560px){.panel{padding:18px}}
+.callout{border:2px solid var(--amber);border-radius:var(--radius);padding:16px 20px;margin-top:18px;background:var(--surface);font-weight:600}
+
+/* diagnostic */
+.diag-out{margin-top:18px}
+.diag-out li{margin-bottom:12px}
+.diag-out .match{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:.78rem;border-radius:999px;padding:2px 10px;margin-left:8px}
+.diag-out .amt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700}
+.gapline{font-size:1.1rem;font-weight:800}
+
+/* fee table */
+.feetable{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.feetable th,.feetable td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.95rem}
+.feetable th{background:var(--navy);color:#fff}
+.feetable tr:last-child td{border-bottom:0}
+.feetable .rate{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;overflow-wrap:break-word}
+.feetable td{overflow-wrap:break-word}
+.feetable .checked{display:block;color:var(--muted);font-size:.82rem;margin-top:3px}
+@media(max-width:700px){
+  .feetable thead{display:none}
+  .feetable,.feetable tbody,.feetable tr,.feetable td{display:block;width:100%}
+  .feetable tr{border-bottom:2px solid var(--line);padding:8px 0}
+  .feetable td{border-bottom:0;padding:4px 14px}
+  .feetable td::before{content:attr(data-l) ": ";font-weight:800;color:var(--muted)}
+}
+.changelog{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-top:16px}
+.changelog h3{margin-top:0}
+
+/* monetization / cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+.card .tag{color:var(--amber-ink);font-weight:900;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em}
+.card h3{margin:8px 0 6px;font-size:1.1rem}
+.card p{color:var(--muted);margin:0 0 16px;font-size:.95rem;flex:1}
+.disclosure{color:var(--muted);font-size:.88rem;margin-top:14px}
+
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 20px;margin-bottom:10px}
+.faq summary{font-weight:800;cursor:pointer;padding:4px 0}
+.faq p{color:var(--muted);margin:8px 0 4px}
+
+.legal p,.legal li{color:var(--muted)}
+.legal h3{margin:22px 0 4px;font-size:1.05rem}
+.cmpcard .taxnote{display:block;color:var(--muted);font-size:.82rem;margin-top:4px}
+footer.site{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 44px;color:var(--muted);font-size:.9rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer.site nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer.site nav a{font-weight:600}
+
+.stickybar{display:none}
+@media(max-width:820px){
+  .stickybar{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--navy);color:#fff;
+    padding:10px 18px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    font-weight:700;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+  .stickybar .val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.25rem;font-weight:700}
+  .stickybar .val.pos{color:#5ee0a0}.stickybar .val.neg{color:#ff9d94}
+  body{padding-bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--navy);color:#fff;font-weight:700;padding:14px 22px;border-radius:16px;
+  opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;z-index:11;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto}}
+@media print{
+  header.site,.hero,nav.main,.stickybar,.toast,.exportrow,#after-result,#compare,#payout-check,#fees,#faq,#privacy,#terms,#contact,footer.site,
+  #calculator>h2,#calculator>.sub,#calculator .seg,.calc-inputs{display:none!important}
+  body{background:#fff;color:#000;padding-bottom:0}
+  main.wrap{max-width:none;padding:0}
+  section{padding:0}
+  .calc{display:block;border:0;padding:0}
+  .result{background:#fff;color:#000;border:2px solid #000;position:static;max-width:640px;margin:24px auto}
+  .result dt,.result .label,.result .lines small{color:#333}
+  .result .big.pos,.result .big.neg{color:#000}
+  .result h3{color:#000}
+  .verdict{background:#fff;border:1px solid #999}
+}
+</style>
+</head>
+<body>
+
+<header class="site"><div class="wrap">
+  <a class="logo" href="#">Fees<span>Explained</span></a>
+  <nav class="main">
+    <a href="#calculator">Calculator</a>
+    <a href="#compare">Compare channels</a>
+    <a href="#payout-check">Payout check</a>
+    <a href="#fees">Fees &amp; sources</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>The fee calculator that explains <em>your payout</em>.</h1>
+  <p>eBay, Etsy and Shopify profit math with the exact fee bases most calculators get wrong — sales tax, shipping, quantity, category cliffs and plan costs — every rate dated and linked to its official source.</p>
+  <a class="cta" href="#calculator">Calculate my profit</a>
+  <a class="cta ghost" href="#payout-check">Why is my payout lower?</a>
+  <ul class="trust">
+    <li>No account</li><li>No email required</li><li>No cookies</li><li>Nothing you type leaves your browser</li>
+  </ul>
+</div></div>
+
+<main class="wrap">
+
+<section id="calculator">
+  <h2>Seller fee &amp; profit calculator</h2>
+  <p class="sub">US sellers, USD. Pick a platform and a mode — the answer updates as you type. Rates checked <b>December 22, 2026</b> against official pages (see <a href="#fees">Fees &amp; sources</a>). One exception to confirm yourself: Shopify yearly Grow/Advanced equivalents, which may differ for some visitors.</p>
+
+  <div class="seg" role="tablist" aria-label="Platform">
+    <span class="seglabel">Platform</span>
+    <button role="tab" aria-selected="true" data-plat="ebay" type="button">eBay</button>
+    <button role="tab" aria-selected="false" data-plat="etsy" type="button">Etsy</button>
+    <button role="tab" aria-selected="false" data-plat="shopify" type="button">Shopify</button>
+  </div>
+  <div class="seg" role="tablist" aria-label="Mode">
+    <span class="seglabel">Mode</span>
+    <button role="tab" aria-selected="true" data-mode="profit" type="button">Net profit</button>
+    <button role="tab" aria-selected="false" data-mode="price" type="button">Price for target profit</button>
+    <button role="tab" aria-selected="false" data-mode="cpa" type="button">Max ad cost (CPA)</button>
+  </div>
+
+  <div class="calc">
+    <div class="calc-inputs">
+      <div class="grid2">
+        <div class="field" id="f-price"><label for="in-price">Selling price <span class="hint">(per item)</span></label>
+          <div class="inputrow"><span class="unit">$</span><input id="in-price" type="number" inputmode="decimal" min="0" step="0.01" value="39.99"></div></div>
+        <div class="field"><label for="in-qty">Quantity in the order</label>
+          <div class="inputrow"><input id="in-qty" type="number" inputmode="numeric" min="1" step="1" value="1"><span class="unit">items</span></div></div>
+        <div class="field"><label for="in-shipcharged">Shipping charged to buyer <span class="hint">(per order)</span></label>
+          <div class="inputrow"><span class="unit">$</span><input id="in-shipcharged" type="number" inputmode="decimal" min="0" step="0.01" value="4.99"></div></div>
+        <div class="field"><label for="in-tax">Sales tax collected from buyer <span class="hint">($ amount, 0 if none)</span></label>
+          <div class="inputrow"><span class="unit">$</span><input id="in-tax" type="number" inputmode="decimal" min="0" step="0.01" value="3.60"></div></div>
+        <div class="field"><label for="in-cost">Product cost <span class="hint">(per item)</span></label>
+          <div class="inputrow"><span class="unit">$</span><input id="in-cost" type="number" inputmode="decimal" min="0" step="0.01" value="18.00"></div></div>
+        <div class="field"><label for="in-shippaid">Shipping you pay <span class="hint">(per order)</span></label>
+          <div class="inputrow"><span class="unit">$</span><input id="in-shippaid" type="number" inputmode="decimal" min="0" step="0.01" value="6.50"></div></div>
+        <div class="field"><label for="in-other">Packaging &amp; other costs <span class="hint">(per order)</span></label>
+          <div class="inputrow"><span class="unit">$</span><input id="in-other" type="number" inputmode="decimal" min="0" step="0.01" value="0.80"></div></div>
+        <div class="field" id="f-adcpa"><label for="in-adcpa">Ad cost per order <span class="hint">(CPA, 0 if organic)</span></label>
+          <div class="inputrow"><span class="unit">$</span><input id="in-adcpa" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div></div>
+        <div class="field" id="f-target" hidden><label for="in-target">Target profit <span class="hint">(per order, after all costs above)</span></label>
+          <div class="inputrow"><span class="unit">$</span><input id="in-target" type="number" inputmode="decimal" step="0.01" value="12.00"></div></div>
+        <div class="field" id="f-keep" hidden><label for="in-keep">Profit you want to keep <span class="hint">(per order, after ads)</span></label>
+          <div class="inputrow"><span class="unit">$</span><input id="in-keep" type="number" inputmode="decimal" step="0.01" value="5.00"></div></div>
+      </div>
+
+      <!-- eBay options -->
+      <div class="plat-opts" id="opts-ebay">
+        <h3>eBay options</h3>
+        <div class="field"><label for="eb-cat">Category <span class="hint">(final value fee, non-Store rates)</span></label>
+          <select id="eb-cat">
+            <option value="most" selected>Most categories — 13.6%</option>
+            <option value="media">Books, Movies &amp; TV, Music (excl. vinyl) — 15.3%</option>
+            <option value="cards">Coins &amp; Paper Money (excl. bullion), trading cards — 13.25%</option>
+            <option value="guitars">Guitars &amp; Basses — 6.7%</option>
+            <option value="jewelry">Jewelry &amp; Watches (excl. watch parts) — 15% / 9% over $5,000</option>
+            <option value="bags">Women's Bags &amp; Handbags — 15% / 9% over $2,000</option>
+            <option value="watchparts">Watches, Parts &amp; Accessories — 15% / 6.5% / 3% tiers</option>
+            <option value="shoes">Athletic Shoes — 8% at $150+, else 13.6%</option>
+            <option value="custom">Custom rate (eBay Store Basic+ most categories: 12.7% — enter yours)</option>
+          </select></div>
+        <div class="grid2">
+          <div class="field" id="f-ebcustom" hidden><label for="eb-custom">Your final value fee rate</label>
+            <div class="inputrow"><input id="eb-custom" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="12.70"><span class="unit">%</span></div></div>
+          <div class="field"><label for="eb-promoted">Promoted Listings ad rate <span class="hint">(General, 0 if none)</span></label>
+            <div class="inputrow"><input id="eb-promoted" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="0"><span class="unit">%</span></div></div>
+          <div class="field"><label for="eb-insertion">Insertion fee for this listing <span class="hint">($0.35 after 250 free/month)</span></label>
+            <div class="inputrow"><span class="unit">$</span><input id="eb-insertion" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div></div>
+          <div class="field"><label for="eb-standing">Seller standing</label>
+            <select id="eb-standing">
+              <option value="0" selected>Above Standard / Top Rated / Standard</option>
+              <option value="6">Below Standard (+6 pts)</option>
+              <option value="7">Below Standard 4+ months (+7 pts)</option>
+            </select></div>
+        </div>
+        <p class="hint" style="color:var(--muted);font-size:.88rem;margin:0">eBay charges the final value fee on the <b>total amount of the sale</b>: item price + shipping charged + sales tax. Most calculators forget the tax — this one doesn't.</p>
+      </div>
+
+      <!-- Etsy options -->
+      <div class="plat-opts" id="opts-etsy" hidden>
+        <h3>Etsy options</h3>
+        <div class="grid2">
+          <div class="field"><label for="et-giftwrap">Gift wrap charged to buyer</label>
+            <div class="inputrow"><span class="unit">$</span><input id="et-giftwrap" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div></div>
+          <div class="field"><label for="et-offsite">Offsite Ads</label>
+            <select id="et-offsite">
+              <option value="0" selected>Not attributed / opted out — 0%</option>
+              <option value="15">Attributed, under $10k/365 days — 15%</option>
+              <option value="12">Attributed, $10k+ shop — 12%</option>
+            </select></div>
+          <div class="field"><label for="et-conversion">Currency conversion fee <span class="hint">(0 for US shop in USD; 2.5% if Etsy converts)</span></label>
+            <div class="inputrow"><input id="et-conversion" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="0"><span class="unit">%</span></div></div>
+        </div>
+        <p class="hint" style="color:var(--muted);font-size:.88rem;margin:0">US shop: the 6.5% transaction fee applies to price + shipping + gift wrap (<b>not</b> sales tax), but payment processing (3% + $0.25) applies to the total <b>including</b> sales tax. Listing fee is $0.20 per unit sold.</p>
+      </div>
+
+      <!-- Shopify options -->
+      <div class="plat-opts" id="opts-shopify" hidden>
+        <h3>Shopify options</h3>
+        <div class="grid2">
+          <div class="field"><label for="sh-plan">Plan</label>
+            <select id="sh-plan">
+              <option value="basic" selected>Basic</option>
+              <option value="grow">Grow</option>
+              <option value="advanced">Advanced</option>
+            </select></div>
+          <div class="field"><label for="sh-billing">Billing</label>
+            <select id="sh-billing">
+              <option value="monthly" selected>Monthly</option>
+              <option value="yearly">Yearly (per-month equivalent)</option>
+            </select></div>
+          <div class="field"><label for="sh-orders">Orders per month <span class="hint">(to spread plan + apps)</span></label>
+            <div class="inputrow"><input id="sh-orders" type="number" inputmode="numeric" min="1" step="1" value="50"><span class="unit">orders</span></div></div>
+          <div class="field"><label for="sh-apps">Apps &amp; other monthly overhead</label>
+            <div class="inputrow"><span class="unit">$</span><input id="sh-apps" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div></div>
+          <div class="field"><label for="sh-pay">Payment provider</label>
+            <select id="sh-pay">
+              <option value="shopify" selected>Shopify Payments (plan card rate)</option>
+              <option value="third">Third-party (Shopify fee + your provider)</option>
+            </select></div>
+        </div>
+        <div class="grid2" id="sh-third" hidden>
+          <div class="field"><label for="sh-provrate">Your provider rate <span class="hint">(editable example)</span></label>
+            <div class="inputrow"><input id="sh-provrate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="2.90"><span class="unit">%</span></div></div>
+          <div class="field"><label for="sh-provfixed">Your provider fixed fee</label>
+            <div class="inputrow"><span class="unit">$</span><input id="sh-provfixed" type="number" inputmode="decimal" min="0" step="0.01" value="0.30"></div></div>
+        </div>
+        <p class="hint" style="color:var(--muted);font-size:.88rem;margin:0" id="sh-plan-note"></p>
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="label" id="res-label">Net profit per order</div>
+      <div class="big" id="res-big">—</div>
+      <dl id="res-dl"></dl>
+      <h3>Fee breakdown</h3>
+      <ul class="lines" id="res-lines"></ul>
+      <p class="verdict" id="res-verdict"></p>
+      <div class="exportrow">
+        <button type="button" id="btn-copy">Copy result</button>
+        <button type="button" id="btn-csv">Download CSV</button>
+        
+      </div>
+      <p style="color:#a9c0d8;font-size:.88rem;margin:10px 0 0">Printing: use your browser's Print (Ctrl/Cmd + P) — the layout is print-clean.</p>
+    </div>
+  </div>
+</section>
+
+<section id="after-result">
+  <h2>After your result</h2>
+  <p class="sub">The calculator is free, with no account and no email gate — before or after. A few resources are in preparation; none of them is on sale or linked yet, and none will ever sit in front of your result.</p>
+  <div class="grid">
+    <article class="card">
+      <span class="tag">In preparation</span>
+      <h3>Seller profit spreadsheet template</h3>
+      <p>Track every product's real margin across eBay, Etsy and Shopify in one sheet, with the fee bases from this page pre-built. Planned as a one-time purchase, no subscription.</p>
+    </article>
+    <article class="card">
+      <span class="tag">In preparation</span>
+      <h3>Tools sellers actually pay for</h3>
+      <p>Shipping labels, bookkeeping and label printers, picked for value. If affiliate links are added here, each one will be labeled as an affiliate link.</p>
+    </article>
+    <article class="card">
+      <span class="tag">In preparation</span>
+      <h3>AuditMyBiz</h3>
+      <p>One order's math is a start. AuditMyBiz checks the health of your business as a whole, so thin margins don't hide inside busy months. A link will be added when it is ready to share.</p>
+    </article>
+  </div>
+  <p class="disclosure">Disclosure: there are no affiliate links on this page today. When they are added, they will be clearly labeled and may earn FeesExplained a commission at no extra cost to you. No offer on this page changes a calculator result.</p>
+</section>
+
+<section id="compare">
+  <h2>Same product, three channels — with your ad cost per channel</h2>
+  <p class="sub">Marketplaces bring traffic and charge for it. Shopify charges less per sale but brings no traffic — you buy it. Enter what a sale really costs you in ads on each channel, and see who actually wins.</p>
+  <div class="panel">
+    <div class="grid2">
+      <div class="field"><label for="cmp-price">Selling price <span class="hint">(per item, same everywhere)</span></label>
+        <div class="inputrow"><span class="unit">$</span><input id="cmp-price" type="number" inputmode="decimal" min="0" step="0.01" value="39.99"></div></div>
+      <div class="field"><label for="cmp-cost">Product cost <span class="hint">(per item)</span></label>
+        <div class="inputrow"><span class="unit">$</span><input id="cmp-cost" type="number" inputmode="decimal" min="0" step="0.01" value="18.00"></div></div>
+      <div class="field"><label for="cmp-shipcharged">Shipping charged to buyer</label>
+        <div class="inputrow"><span class="unit">$</span><input id="cmp-shipcharged" type="number" inputmode="decimal" min="0" step="0.01" value="4.99"></div></div>
+      <div class="field"><label for="cmp-shippaid">Shipping you pay</label>
+        <div class="inputrow"><span class="unit">$</span><input id="cmp-shippaid" type="number" inputmode="decimal" min="0" step="0.01" value="6.50"></div></div>
+      <div class="field"><label for="cmp-other">Packaging &amp; other costs <span class="hint">(per order, same as main calculator)</span></label>
+        <div class="inputrow"><span class="unit">$</span><input id="cmp-other" type="number" inputmode="decimal" min="0" step="0.01" value="0.80"></div></div>
+      <div class="field"><label for="cmp-tax">Sales tax collected <span class="hint">($ amount)</span></label>
+        <div class="inputrow"><span class="unit">$</span><input id="cmp-tax" type="number" inputmode="decimal" min="0" step="0.01" value="3.60"></div></div>
+      <div class="field"><label for="cmp-orders">Orders per month <span class="hint">(per channel)</span></label>
+        <div class="inputrow"><input id="cmp-orders" type="number" inputmode="numeric" min="1" step="1" value="50"><span class="unit">orders</span></div></div>
+      <div class="field"><label for="cmp-cpa-ebay">Ad cost per sale — eBay <span class="hint">(CPA $)</span></label>
+        <div class="inputrow"><span class="unit">$</span><input id="cmp-cpa-ebay" type="number" inputmode="decimal" min="0" step="0.01" value="2.00"></div></div>
+      <div class="field"><label for="cmp-cpa-etsy">Ad cost per sale — Etsy <span class="hint">(CPA $)</span></label>
+        <div class="inputrow"><span class="unit">$</span><input id="cmp-cpa-etsy" type="number" inputmode="decimal" min="0" step="0.01" value="3.00"></div></div>
+      <div class="field"><label for="cmp-cpa-shopify">Ad cost per sale — Shopify <span class="hint">(CPA $)</span></label>
+        <div class="inputrow"><span class="unit">$</span><input id="cmp-cpa-shopify" type="number" inputmode="decimal" min="0" step="0.01" value="9.00"></div></div>
+      <div class="field"><label for="cmp-ebcat">eBay category</label>
+        <select id="cmp-ebcat">
+          <option value="most" selected>Most categories — 13.6%</option>
+          <option value="media">Books / Movies / Music — 15.3%</option>
+          <option value="cards">Coins / trading cards — 13.25%</option>
+          <option value="guitars">Guitars &amp; Basses — 6.7%</option>
+          <option value="jewelry">Jewelry &amp; Watches — 15% / 9%</option>
+          <option value="bags">Women's Bags — 15% / 9%</option>
+          <option value="watchparts">Watch parts — tiered</option>
+          <option value="shoes">Athletic Shoes — 8% / 13.6%</option>
+        </select></div>
+      <div class="field"><label for="cmp-offsite">Etsy Offsite Ads</label>
+        <select id="cmp-offsite">
+          <option value="0" selected>Not attributed — 0%</option>
+          <option value="15">Attributed — 15%</option>
+          <option value="12">Attributed, $10k+ shop — 12%</option>
+        </select></div>
+      <div class="field"><label for="cmp-plan">Shopify plan &amp; billing</label>
+        <select id="cmp-plan">
+          <option value="basic-monthly" selected>Basic — $39/mo monthly</option>
+          <option value="basic-yearly">Basic — $29/mo billed yearly</option>
+          <option value="grow-monthly">Grow — $105/mo monthly</option>
+          <option value="grow-yearly">Grow — $79/mo billed yearly*</option>
+          <option value="advanced-monthly">Advanced — $399/mo monthly</option>
+          <option value="advanced-yearly">Advanced — $299/mo billed yearly*</option>
+        </select></div>
+    </div>
+    <p class="disclosure">* Shopify yearly Grow/Advanced equivalents ($79/$299 per month) may differ for some visitors — confirm on <a href="https://www.shopify.com/pricing" target="_blank" rel="noopener">Shopify's official pricing page</a> before relying on them.</p>
+    <div class="cmpgrid" id="cmp-grid"></div>
+    <p class="callout" id="cmp-verdict"></p>
+  </div>
+</section>
+
+<section id="payout-check">
+  <h2>Payout check: why did you receive less than expected?</h2>
+  <p class="sub">Enter what you expected and what actually landed. The checklist below tests the usual culprits with your numbers and flags the ones that match your gap. Fixed rules, no guesswork — verify each flagged line in your platform's fee report.</p>
+  <div class="panel">
+    <div class="grid2">
+      <div class="field"><label for="dg-plat">Platform</label>
+        <select id="dg-plat">
+          <option value="ebay" selected>eBay</option>
+          <option value="etsy">Etsy</option>
+          <option value="shopify">Shopify</option>
+        </select></div>
+      <div class="field"><label for="dg-ordertotal">Order total before tax <span class="hint">(price + shipping charged)</span></label>
+        <div class="inputrow"><span class="unit">$</span><input id="dg-ordertotal" type="number" inputmode="decimal" min="0" step="0.01" value="44.98"></div></div>
+      <div class="field"><label for="dg-expected">Payout you expected</label>
+        <div class="inputrow"><span class="unit">$</span><input id="dg-expected" type="number" inputmode="decimal" step="0.01" value="39.54"></div></div>
+      <div class="field"><label for="dg-actual">Payout you actually received</label>
+        <div class="inputrow"><span class="unit">$</span><input id="dg-actual" type="number" inputmode="decimal" step="0.01" value="37.97"></div></div>
+      <div class="field"><label for="dg-tax">Sales tax collected on the order</label>
+        <div class="inputrow"><span class="unit">$</span><input id="dg-tax" type="number" inputmode="decimal" min="0" step="0.01" value="3.60"></div></div>
+      <div class="field"><label for="dg-shipcharged">Shipping charged to buyer</label>
+        <div class="inputrow"><span class="unit">$</span><input id="dg-shipcharged" type="number" inputmode="decimal" min="0" step="0.01" value="4.99"></div></div>
+      <div class="field"><label for="dg-adrate">Ad rate that may have applied <span class="hint">(Promoted / Offsite, %)</span></label>
+        <div class="inputrow"><input id="dg-adrate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="0"><span class="unit">%</span></div></div>
+      <div class="field"><label for="dg-qty">Quantity in the order</label>
+        <div class="inputrow"><input id="dg-qty" type="number" inputmode="numeric" min="1" step="1" value="1"><span class="unit">items</span></div></div>
+      <div class="field"><label for="dg-discount">Discount / coupon you offered</label>
+        <div class="inputrow"><span class="unit">$</span><input id="dg-discount" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div></div>
+      <div class="field"><label for="dg-refund">Refund / partial refund on the order</label>
+        <div class="inputrow"><span class="unit">$</span><input id="dg-refund" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div></div>
+    </div>
+    <p class="gapline" id="dg-gap"></p>
+    <ol class="diag-out" id="dg-out"></ol>
+    <p class="disclosure">This diagnostic estimates each candidate line from the numbers you enter. It cannot see your account: always confirm in eBay Seller Hub payments, Etsy Shop Manager finances, or Shopify payout details before disputing a fee.</p>
+  </div>
+</section>
+
+<section id="fees">
+  <h2>Fees &amp; sources — checked December 22, 2026</h2>
+  <p class="sub">One fee table, dated line by line, linked to the official page each rate came from. If a platform changes a rate, the changelog below records it — no silent stale fees.</p>
+  <table class="feetable">
+    <thead><tr><th>Fee</th><th>Rate used</th><th>Charged on</th><th>Official source</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Fee"><b>eBay final value fee</b> (most categories)</td><td data-l="Rate" class="rate">13.6% + $0.40/order*</td><td data-l="Base">Total amount of sale: price + shipping charged + sales tax; 2.35% on the portion over $7,500 per item</td><td data-l="Source"><a href="https://www.ebay.com/help/selling/fees-credits-invoices/fees-for-optional-listing-upgrades?id=4822" target="_blank" rel="noopener">eBay Help — Selling fees</a><span class="checked">Checked Dec 22, 2026</span></td></tr>
+      <tr><td data-l="Fee"><b>eBay category exceptions</b></td><td data-l="Rate" class="rate">15.3% media · 13.25% coins/cards · 6.7% guitars · 15%/9% jewelry &amp; bags · tiered watch parts · 8% shoes $150+</td><td data-l="Base">Same total-amount base; thresholds per item as listed in the calculator</td><td data-l="Source"><a href="https://www.ebay.com/help/selling/fees-credits-invoices/fees-for-optional-listing-upgrades?id=4822" target="_blank" rel="noopener">eBay Help — Selling fees</a><span class="checked">Checked Dec 22, 2026</span></td></tr>
+      <tr><td data-l="Fee"><b>eBay Store final value fee</b> (Basic and above, most categories)</td><td data-l="Rate" class="rate">12.7% + per-order fee</td><td data-l="Base">Same total-amount base; use the calculator's custom rate for your Store category rate. Store subscription billed separately to your account</td><td data-l="Source"><a href="https://www.ebay.com/help/selling/fees-credits-invoices/fees-for-optional-listing-upgrades?id=4822" target="_blank" rel="noopener">eBay Help — Selling fees</a><span class="checked">Checked Dec 22, 2026</span></td></tr>
+      <tr><td data-l="Fee"><b>eBay insertion fee</b></td><td data-l="Rate" class="rate">$0.35</td><td data-l="Base">Per listing after 250 zero-insertion-fee listings/month (most categories); billed to your account, not deducted from payout</td><td data-l="Source"><a href="https://www.ebay.com/help/selling/fees-credits-invoices/fees-for-optional-listing-upgrades?id=4822" target="_blank" rel="noopener">eBay Help — Selling fees</a><span class="checked">Checked Dec 22, 2026</span></td></tr>
+      <tr><td data-l="Fee"><b>eBay Promoted Listings</b> (General)</td><td data-l="Rate" class="rate">Your ad rate, 2–100%</td><td data-l="Base">Total sale amount incl. shipping &amp; tax, when the item sells within 30 days of an ad click</td><td data-l="Source"><a href="https://www.ebay.com/help/selling/listings/promoted-listings?id=4164" target="_blank" rel="noopener">eBay Help — General campaign strategy</a><span class="checked">Checked Dec 22, 2026</span></td></tr>
+      <tr><td data-l="Fee"><b>eBay Below Standard</b> surcharge</td><td data-l="Rate" class="rate">+6 pts (+7 after 4+ months)</td><td data-l="Base">Total amount of sale, month after evaluation</td><td data-l="Source"><a href="https://www.ebay.com/help/selling/fees-credits-invoices/fees-for-optional-listing-upgrades?id=4822" target="_blank" rel="noopener">eBay Help — Selling fees</a><span class="checked">Checked Dec 22, 2026</span></td></tr>
+      <tr><td data-l="Fee"><b>Etsy listing fee</b></td><td data-l="Rate" class="rate">$0.20</td><td data-l="Base">Per listing, renewed every 4 months and after each unit of a multi-quantity listing sells; billed to your payment account, not deducted from the order payout</td><td data-l="Source"><a href="https://www.etsy.com/legal/fees" target="_blank" rel="noopener">Etsy Fees &amp; Payments Policy</a><span class="checked">Checked Dec 22, 2026</span></td></tr>
+      <tr><td data-l="Fee"><b>Etsy transaction fee</b></td><td data-l="Rate" class="rate">6.5%</td><td data-l="Base">Price + shipping + gift wrap (US sellers: not on sales tax)</td><td data-l="Source"><a href="https://www.etsy.com/legal/fees" target="_blank" rel="noopener">Etsy Fees &amp; Payments Policy</a><span class="checked">Checked Dec 22, 2026</span></td></tr>
+      <tr><td data-l="Fee"><b>Etsy payment processing</b> (US)</td><td data-l="Rate" class="rate">3% + $0.25</td><td data-l="Base">Total sale amount including shipping and sales tax, per order</td><td data-l="Source"><a href="https://www.etsy.com/sell" target="_blank" rel="noopener">Etsy — How to sell (US)</a> · <a href="https://www.etsy.com/legal/fees" target="_blank" rel="noopener">Fees Policy</a><span class="checked">Checked Dec 22, 2026</span></td></tr>
+      <tr><td data-l="Fee"><b>Etsy Offsite Ads</b></td><td data-l="Rate" class="rate">15% / 12%, cap $100/order</td><td data-l="Base">Order total (price + shipping + gift wrap; US: not sales tax) on attributed orders; 12% once shop reaches $10,000 in 365 days</td><td data-l="Source"><a href="https://www.etsy.com/legal/fees" target="_blank" rel="noopener">Etsy Fees &amp; Payments Policy</a><span class="checked">Checked Dec 22, 2026</span></td></tr>
+      <tr><td data-l="Fee"><b>Shopify plans</b> (US)</td><td data-l="Rate" class="rate">Basic $39/$29 · Grow $105/$79 · Advanced $399/$299</td><td data-l="Base">Per month, billed monthly / yearly equivalent. Yearly Grow &amp; Advanced equivalents are <b>not confirmed for every visitor</b> and may differ — confirm on Shopify's official pricing page before subscribing or relying on them</td><td data-l="Source"><a href="https://www.shopify.com/pricing" target="_blank" rel="noopener">Shopify — Pricing (official)</a><span class="checked">Checked Dec 22, 2026</span></td></tr>
+      <tr><td data-l="Fee"><b>Shopify Payments</b> online card (standard)</td><td data-l="Rate" class="rate">Basic 2.9% · Grow 2.7% · Advanced 2.5%, + $0.30</td><td data-l="Base">Order total including shipping and sales tax, per order</td><td data-l="Source"><a href="https://www.shopify.com/pricing" target="_blank" rel="noopener">Shopify — Pricing (official)</a><span class="checked">Checked Dec 22, 2026</span></td></tr>
+      <tr><td data-l="Fee"><b>Shopify third-party provider fee</b></td><td data-l="Rate" class="rate">Basic 2% · Grow 1% · Advanced 0.6%</td><td data-l="Base">Order total, on top of your provider's own processing fee; waived with Shopify Payments</td><td data-l="Source"><a href="https://www.shopify.com/pricing" target="_blank" rel="noopener">Shopify — Pricing (official)</a><span class="checked">Checked Dec 22, 2026</span></td></tr>
+    </tbody>
+  </table>
+  <p class="disclosure">* eBay per-order fee is $0.30 for orders of $10.00 or less, $0.40 above $10.00 (waived on Athletic Shoes at $150+). Estimates only, not financial or tax advice. FeesExplained is not affiliated with eBay, Etsy or Shopify.</p>
+
+  <div class="changelog">
+    <h3>Fee changelog</h3>
+    <ul>
+      <li><b>December 22, 2026 — v1.</b> Rates above checked against the official pages linked, with one open item: Shopify yearly Grow/Advanced equivalents ($79/$299) are <b>not confirmed for every visitor</b> — some sources report higher yearly prices shown to some visitors. The calculator flags them wherever they are used; confirm your own price on Shopify's official pricing page.</li>
+    </ul>
+    <h3>What this calculator does not model</h3>
+    <ul>
+      <li>eBay Store subscription final-value rates (use the custom rate), international selling fees, listing upgrades, dispute fees, and service-metric surcharges beyond Below Standard.</li>
+      <li>Etsy Ads daily budgets, Etsy Plus, regulatory fees outside the US, and deposit/instant-transfer fees.</li>
+      <li>Shopify premium/international card surcharges, POS rates, Shopify Plus, sales-tax remittance (the tax you collect is yours to remit on Shopify), and app fees beyond the monthly overhead you enter.</li>
+      <li>Returns, refunds and chargebacks — test them in the payout check instead of hiding them in an average.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Questions sellers actually ask</h2>
+  <details><summary>Why is my eBay payout lower than price minus 13.6%?</summary>
+    <p>Because eBay's percentage applies to the total amount of the sale — item price plus the shipping you charged plus the sales tax collected — and then adds a per-order fee ($0.30 up to $10, $0.40 above). Promoted Listings, if attributed, take a second percentage of that same total. Run your order through the <a href="#payout-check">payout check</a> to see which line matches your gap.</p></details>
+  <details><summary>Does Etsy charge fees on sales tax?</summary>
+    <p>For US sellers, the 6.5% transaction fee and Offsite Ads do not apply to sales tax, but payment processing (3% + $0.25) is assessed on the total including tax and shipping. That split is exactly what this calculator models.</p></details>
+  <details><summary>Shopify fees look cheaper. Why not move everything there?</summary>
+    <p>Per sale, Shopify usually is cheaper. But eBay and Etsy bring buyers; a Shopify store starts with none, so the real comparison includes what a sale costs you in ads on each channel plus the monthly plan spread over your orders. That is what the <a href="#compare">channel comparison</a> computes, including the monthly volume where Shopify overtakes the marketplaces at your ad costs.</p></details>
+  <details><summary>What profit per sale should I aim for?</summary>
+    <p>Enough to survive ads, returns and a bad week. As a working rule, under about $12 net per order leaves very little room to buy traffic; the max-CPA mode shows exactly how much room your product has before ads erase the profit.</p></details>
+  <details><summary>Do you store what I type?</summary>
+    <p>No. There is no account, no email field, no cookie and no database behind this page. Every calculation runs in your browser; closing the tab erases your numbers. Copy, CSV and print are generated on your device too.</p></details>
+</section>
+
+<section id="privacy" class="legal">
+  <h2>Privacy</h2>
+  <p class="sub">FeesExplained is built to collect nothing. Last updated December 22, 2026.</p>
+  <h3>What we collect</h3>
+  <p>Nothing you type into the calculators. There is no account, no email field, no cookie, no analytics and no database behind this page. Every calculation — including copy, CSV download and print — runs locally in your browser, and closing the tab erases your numbers.</p>
+  <h3>External links</h3>
+  <p>Links to official fee pages (eBay, Etsy, Shopify) take you to those sites, which have their own privacy policies. We do not control what they collect once you leave this page.</p>
+  <h3>Hosting logs</h3>
+  <p>Like any website, the hosting provider may keep standard technical server logs (such as IP address and browser type) for security and reliability. FeesExplained does not use those logs to identify or track visitors, and never sells personal data — we do not collect any.</p>
+  <h3>Changes</h3>
+  <p>If this ever changes — for example if analytics or affiliate links are added — this section will be updated first and dated.</p>
+</section>
+
+<section id="terms" class="legal">
+  <h2>Terms of use</h2>
+  <p class="sub">Last updated December 22, 2026.</p>
+  <ul>
+    <li><b>Estimates only.</b> Results are estimates based on the rates and sources dated on this page and the numbers you enter. They are not financial, tax or legal advice.</li>
+    <li><b>Verify before you decide.</b> Platform fees change, and your account may have rates this page does not model (see “What this calculator does not model”). Always confirm against the official fee pages linked here and your own platform fee report before pricing, advertising or disputing a charge.</li>
+    <li><b>No affiliation.</b> FeesExplained is not affiliated with, endorsed by, or sponsored by eBay, Etsy or Shopify. Those names belong to their owners and are used only to identify the fees being explained.</li>
+    <li><b>Your responsibility.</b> You are responsible for your pricing, tax remittance and business decisions. To the extent permitted by law, FeesExplained is not liable for losses arising from reliance on these estimates.</li>
+    <li><b>Free use.</b> You may use the calculators and export your own results (copy, CSV, print) for your business at no charge.</li>
+  </ul>
+</section>
+
+<section id="contact" class="legal">
+  <h2>Contact</h2>
+  <p class="sub">Spotted a fee that changed, or a rate that no longer matches its official source? That is exactly the kind of correction this page exists to make quickly, with the changelog updated and dated.</p>
+  <p>A public contact address for FeesExplained will be published here at launch. Until then, no email is collected on this page and there is no form to fill in — consistent with the privacy section above.</p>
+</section>
+
+</main>
+
+<footer class="site"><div class="wrap">
+  <span><b>FeesExplained</b> — seller fee calculators &amp; payout check</span>
+  <nav aria-label="Legal">
+    <a href="#privacy">Privacy</a>
+    <a href="#terms">Terms</a>
+    <a href="#contact">Contact</a>
+    <a href="#fees">Fees &amp; sources</a>
+  </nav>
+  <span>Estimates only · Not affiliated with eBay, Etsy or Shopify · Rates checked Dec 22, 2026</span>
+</div></footer>
+
+<div class="stickybar" aria-hidden="true"><span id="sticky-label">Net profit</span><span class="val" id="sticky-val">—</span></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+function money(n){
+  if(!isFinite(n)) return "—";
+  return (n < 0 ? "-$" : "$") + Math.abs(n).toFixed(2);
+}
+function num(id){
+  var el = $(id), v = parseFloat(el.value);
+  if(isNaN(v)) v = 0;
+  if(el.min !== "" && el.min != null) v = Math.max(parseFloat(el.min), v);
+  if(el.max !== "" && el.max != null) v = Math.min(parseFloat(el.max), v);
+  return v;
+}
+function pct(n){ return isFinite(n) ? (n*100).toFixed(1) + "%" : "—"; }
+
+var SHOPIFY_PLANS = {
+  basic:    { name:"Basic",    monthly:39,  yearly:29,  card:2.9, third:2.0 },
+  grow:     { name:"Grow",     monthly:105, yearly:79,  card:2.7, third:1.0 },
+  advanced: { name:"Advanced", monthly:399, yearly:299, card:2.5, third:0.6 }
+};
+
+/* ---------- fee engine (single dated fee table, checked 2026-12-22) ---------- */
+function compute(plat, o){
+  var qty = Math.max(1, Math.round(o.qty || 1));
+  var revenue = o.price*qty + o.shipCharged + (o.giftWrap||0);
+  var buyerTotal = revenue + o.tax;
+  var costs = o.cost*qty + o.shipPaid + o.other;
+  var lines = [], deducted = 0, billed = 0, overhead = 0;
+  function add(label, amount, base, billedToAccount){
+    if(amount === 0) return;
+    lines.push({label:label, amount:amount, base:(base||"") +
+      (billedToAccount ? " — billed to your account, not deducted from payout" : ""),
+      billed:!!billedToAccount});
+    if(billedToAccount) billed += amount; else deducted += amount;
+  }
+
+  if(plat === "ebay"){
+    var totalSale = buyerTotal;
+    var perItem = totalSale / qty;
+    function tier(r1, t, r2){
+      return qty * (Math.min(perItem,t)*r1 + Math.max(0,perItem-t)*r2);
+    }
+    var fee = 0, feeLabel = "", noPerOrder = false;
+    switch(o.ebCat){
+      case "media":  fee = tier(.153,7500,.0235); feeLabel = "Final value fee 15.3% (2.35% over $7,500/item)"; break;
+      case "cards":  fee = tier(.1325,7500,.0235); feeLabel = "Final value fee 13.25% (2.35% over $7,500/item)"; break;
+      case "guitars":fee = tier(.067,7500,.0235); feeLabel = "Final value fee 6.7% (2.35% over $7,500/item)"; break;
+      case "jewelry":fee = totalSale*(perItem<=5000 ? .15 : .09); feeLabel = "Final value fee " + (perItem<=5000?"15%":"9% (over $5,000/item)"); break;
+      case "bags":   fee = totalSale*(perItem<=2000 ? .15 : .09); feeLabel = "Final value fee " + (perItem<=2000?"15%":"9% (over $2,000/item)"); break;
+      case "watchparts":
+        fee = qty*(Math.min(perItem,1000)*.15 + Math.max(0,Math.min(perItem,7500)-1000)*.065 + Math.max(0,perItem-7500)*.03);
+        feeLabel = "Final value fee 15% / 6.5% / 3% tiers"; break;
+      case "shoes":
+        if(o.price >= 150){ fee = totalSale*.08; feeLabel = "Final value fee 8% (shoes $150+)"; noPerOrder = true; }
+        else { fee = tier(.136,7500,.0235); feeLabel = "Final value fee 13.6% (shoes under $150)"; }
+        break;
+      case "custom": fee = totalSale*(o.ebCustom/100); feeLabel = "Final value fee " + o.ebCustom + "% (your custom rate)"; break;
+      default:       fee = tier(.136,7500,.0235); feeLabel = "Final value fee 13.6% (2.35% over $7,500/item)";
+    }
+    add(feeLabel, fee, "on " + money(totalSale) + " total sale (price + shipping charged + sales tax)");
+    if(!noPerOrder) add("Per-order fee", totalSale <= 10 ? 0.30 : 0.40, totalSale <= 10 ? "orders of $10 or less" : "orders over $10");
+    if(o.ebPromoted > 0) add("Promoted Listings " + o.ebPromoted + "%", totalSale*o.ebPromoted/100, "on total sale incl. shipping & tax");
+    if(o.ebStanding > 0) add("Below Standard surcharge +" + o.ebStanding + " pts", totalSale*o.ebStanding/100, "on total sale");
+    if(o.ebInsertion > 0) add("Insertion fee", o.ebInsertion, "this listing", true);
+  }
+
+  if(plat === "etsy"){
+    add("Listing fee $0.20 × " + qty, 0.20*qty, "per unit sold / renewed", true);
+    add("Transaction fee 6.5%", revenue*.065, "on " + money(revenue) + " (price + shipping + gift wrap, not sales tax)");
+    add("Payment processing 3% + $0.25", buyerTotal*.03 + 0.25, "on " + money(buyerTotal) + " incl. sales tax");
+    if(o.etOffsite > 0) add("Offsite Ads " + o.etOffsite + "%", Math.min(100, revenue*o.etOffsite/100), "on order total excl. sales tax, capped at $100");
+    if(o.etConversion > 0) add("Currency conversion " + o.etConversion + "%", revenue*o.etConversion/100, "on amount converted (your rate)");
+  }
+
+  if(plat === "shopify"){
+    var plan = SHOPIFY_PLANS[o.shPlan];
+    var planMonthly = o.shBilling === "yearly" ? plan.yearly : plan.monthly;
+    if(o.shPay === "third"){
+      add("Shopify third-party fee " + plan.third + "%", buyerTotal*plan.third/100, "on " + money(buyerTotal) + " incl. tax & shipping");
+      add("Your provider " + o.shProvRate + "% + " + money(o.shProvFixed), buyerTotal*o.shProvRate/100 + o.shProvFixed, "your entered provider rate");
+    } else {
+      add("Shopify Payments " + plan.card + "% + $0.30", buyerTotal*plan.card/100 + 0.30, "on " + money(buyerTotal) + " incl. tax & shipping, standard card");
+    }
+    var orders = Math.max(1, o.shOrders || 1);
+    overhead = (planMonthly + o.shApps) / orders;
+    lines.push({label:"Plan + apps spread per order", amount:overhead,
+      base:money(planMonthly) + "/mo " + plan.name + " (" + o.shBilling + ")" +
+           (o.shApps>0 ? " + " + money(o.shApps) + " apps" : "") + " ÷ " + orders + " orders — overhead, not deducted from payout"});
+  }
+
+  var profit = revenue - deducted - billed - overhead - costs - (o.adCpa||0);
+  var payout = plat === "shopify" ? buyerTotal - deducted : revenue - deducted;
+  return { revenue:revenue, buyerTotal:buyerTotal, costs:costs, lines:lines,
+           deducted:deducted, billed:billed, overhead:overhead, profit:profit, payout:payout, qty:qty };
+}
+
+function readMain(){
+  return {
+    price:num("in-price"), qty:num("in-qty"), shipCharged:num("in-shipcharged"),
+    tax:num("in-tax"), cost:num("in-cost"), shipPaid:num("in-shippaid"),
+    other:num("in-other"), adCpa:num("in-adcpa"),
+    ebCat:$("eb-cat").value, ebCustom:num("eb-custom"), ebPromoted:num("eb-promoted"),
+    ebInsertion:num("eb-insertion"), ebStanding:parseFloat($("eb-standing").value)||0,
+    giftWrap:num("et-giftwrap"), etOffsite:parseFloat($("et-offsite").value)||0,
+    etConversion:num("et-conversion"),
+    shPlan:$("sh-plan").value, shBilling:$("sh-billing").value,
+    shOrders:num("sh-orders"), shApps:num("sh-apps"), shPay:$("sh-pay").value,
+    shProvRate:num("sh-provrate"), shProvFixed:num("sh-provfixed")
+  };
+}
+
+var state = { plat:"ebay", mode:"profit" };
+var lastResult = null;
+
+function solvePrice(plat, o, target){
+  function profitAt(p){ var c = Object.assign({}, o, {price:p}); return compute(plat, c).profit; }
+  var lo = 0, hi = Math.max(100, target + o.cost*o.qty + 100);
+  while(profitAt(hi) < target && hi < 1000000) hi *= 2;
+  for(var i=0;i<70;i++){ var mid=(lo+hi)/2; if(profitAt(mid) < target) lo=mid; else hi=mid; }
+  var price = Math.ceil(hi*100)/100, guard = 0;
+  while(profitAt(price) < target && guard++ < 3000) price = Math.round((price+0.01)*100)/100;
+  guard = 0;
+  while(price > 0.01 && profitAt(Math.round((price-0.01)*100)/100) >= target && guard++ < 3000)
+    price = Math.round((price-0.01)*100)/100;
+  /* Category cliffs: fee % can drop on the whole sale at a threshold
+     (jewelry/bags/shoes), so a lower cliff price may already hit the
+     target; the per-order fee also steps up at $10 total. Test the
+     exact cliff prices and keep the cheapest one that works. */
+  if(plat === "ebay"){
+    var qty = Math.max(1, Math.round(o.qty || 1));
+    var cands = [150, 150.01];
+    [1000, 2000, 5000, 7500].forEach(function(t){
+      cands.push((t*qty - o.shipCharged - o.tax)/qty);
+      cands.push((t*qty - o.shipCharged - o.tax)/qty + 0.01);
+    });
+    cands.push((10 - o.shipCharged - o.tax)/qty);
+    cands.forEach(function(c){
+      if(c <= 0) return;
+      var cp = Math.ceil(c*100)/100;
+      if(cp < price && profitAt(cp) >= target) price = cp;
+    });
+  }
+  return price;
+}
+
+function renderMain(){
+  var o = readMain(), plat = state.plat, mode = state.mode;
+  var plan = SHOPIFY_PLANS[o.shPlan];
+  $("sh-plan-note").textContent = plan.name + ": " + money(plan.monthly) + "/mo billed monthly, or " +
+    money(plan.yearly) + "/mo billed yearly. Shopify Payments standard online card " + plan.card +
+    "% + $0.30; third-party provider adds " + plan.third + "%." +
+    (o.shPlan !== "basic" ? " Yearly " + plan.name + " equivalent (" + money(plan.yearly) + "/mo) is not confirmed for every visitor — confirm it on Shopify's official pricing page before relying on it." : "");
+  $("sh-third").hidden = o.shPay !== "third";
+  $("f-ebcustom").hidden = o.ebCat !== "custom";
+
+  var r, bigLabel, bigVal, dl = [], verdict = "";
+  if(mode === "price"){
+    var target = num("in-target");
+    var price = solvePrice(plat, o, target);
+    r = compute(plat, Object.assign({}, o, {price:price}));
+    var rounded = Math.ceil(price) - 0.01; if(rounded < price) rounded += 1;
+    var rRound = compute(plat, Object.assign({}, o, {price:rounded}));
+    bigLabel = "Charge at least (per item)"; bigVal = price;
+    dl = [["Rounded price", money(rounded)],
+          ["Profit at rounded price", money(rRound.profit)],
+          ["Target profit", money(target)],
+          ["Estimated payout at minimum price", money(r.payout)],
+          ["Platform fees at minimum price", money(r.deducted + r.billed + r.overhead)]];
+    verdict = "At " + money(rounded) + " you keep about " + money(rRound.profit) +
+      " per order after product, shipping, packaging, ads and platform fees. Sales tax is held at the $" +
+      o.tax.toFixed(2) + " you entered — if tax scales with price, re-enter it and check again.";
+  } else if(mode === "cpa"){
+    var keep = num("in-keep");
+    r = compute(plat, Object.assign({}, o, {adCpa:0}));
+    var maxCpa = r.profit - keep;
+    bigLabel = "Max ad cost per sale (CPA)"; bigVal = maxCpa;
+    dl = [["Break-even CPA (keep $0)", money(r.profit)],
+          ["Break-even ROAS", r.profit > 0 ? (r.revenue/r.profit).toFixed(2) + "×" : "—"],
+          ["Target ROAS (keep " + money(keep) + ")", maxCpa > 0 ? (r.revenue/maxCpa).toFixed(2) + "×" : "—"],
+          ["Profit before ads", money(r.profit)],
+          ["Estimated payout (before ad spend)", money(r.payout)]];
+    verdict = maxCpa < 0
+      ? "No room for ads at this price and keep-target. Raise the price, cut costs, or lower the profit you insist on keeping."
+      : "If a sale costs you more than " + money(maxCpa) + " in ads, pause and fix the offer — beyond that you keep less than " + money(keep) + ".";
+  } else {
+    r = compute(plat, o);
+    var beforeAds = r.profit + o.adCpa;
+    bigLabel = "Net profit per order"; bigVal = r.profit;
+    dl = [["Net margin on revenue", r.revenue > 0 ? pct(r.profit/r.revenue) : "—"],
+          ["Profit per item", money(r.profit/r.qty)],
+          ["Estimated payout from platform", money(r.payout)],
+          ["Buyer pays (incl. sales tax)", money(r.buyerTotal)],
+          ["Platform fees" + (r.overhead>0 ? " + overhead" : ""), money(r.deducted + r.billed + r.overhead)],
+          ["Of which billed to account (not from payout)", money(r.billed)],
+          ["Break-even CPA", money(beforeAds)],
+          ["Break-even ROAS", beforeAds > 0 ? (r.revenue/beforeAds).toFixed(2) + "×" : "—"]];
+    verdict = r.profit < 0
+      ? "You lose money on every order at these numbers. Raise the price or find a cheaper supplier before spending on ads."
+      : r.profit < 12
+        ? "Thin. Under $12 net per order, ads and returns can erase this fast — your break-even CPA above is the ceiling."
+        : "Healthy. This leaves real room for ads and surprises; keep an eye on the payout check when the money lands.";
+    if(plat === "shopify") verdict += " Payout includes collected sales tax, which is yours to remit.";
+  }
+
+  $("res-label").textContent = bigLabel + " — " + plat.charAt(0).toUpperCase() + plat.slice(1);
+  var big = $("res-big");
+  big.textContent = money(bigVal);
+  big.className = "big " + (bigVal >= 0 ? "pos" : "neg");
+  $("res-dl").innerHTML = dl.map(function(row){
+    return "<dt>" + row[0] + "</dt><dd>" + row[1] + "</dd>";
+  }).join("");
+  $("res-lines").innerHTML = r.lines.length ? r.lines.map(function(l){
+    return "<li><span>" + l.label + (l.base ? "<small>" + l.base + "</small>" : "") +
+           "</span><span class=\"amt\">-" + money(l.amount) + "</span></li>";
+  }).join("") : "<li><span>No platform fees at these inputs</span><span class=\"amt\">$0.00</span></li>";
+  $("res-verdict").textContent = verdict;
+
+  $("sticky-label").textContent = bigLabel;
+  var sv = $("sticky-val");
+  sv.textContent = money(bigVal);
+  sv.className = "val " + (bigVal >= 0 ? "pos" : "neg");
+
+  var effective = Object.assign({}, o);
+  if(mode === "price") effective.price = bigVal;
+  lastResult = { plat:plat, mode:mode, bigLabel:bigLabel, bigVal:bigVal, dl:dl,
+                 lines:r.lines, verdict:verdict, inputs:effective,
+                 target: mode === "price" ? num("in-target") : null,
+                 keep: mode === "cpa" ? num("in-keep") : null };
+}
+
+/* ---------- comparison ---------- */
+function renderCompare(){
+  var orders = Math.max(1, num("cmp-orders"));
+  var base = { qty:1, price:num("cmp-price"), cost:num("cmp-cost"),
+    shipCharged:num("cmp-shipcharged"), shipPaid:num("cmp-shippaid"), tax:num("cmp-tax"),
+    other:num("cmp-other"), giftWrap:0, ebCustom:0, ebPromoted:0, ebInsertion:0, ebStanding:0,
+    etConversion:0, shOrders:orders, shApps:0, shPay:"shopify", shProvRate:0, shProvFixed:0 };
+  var planParts = $("cmp-plan").value.split("-");
+  var channels = [
+    { key:"ebay", name:"eBay", r:compute("ebay", Object.assign({}, base,
+        { adCpa:num("cmp-cpa-ebay"), ebCat:$("cmp-ebcat").value, etOffsite:0, shPlan:"basic", shBilling:"monthly" })) },
+    { key:"etsy", name:"Etsy", r:compute("etsy", Object.assign({}, base,
+        { adCpa:num("cmp-cpa-etsy"), ebCat:"most", etOffsite:parseFloat($("cmp-offsite").value)||0, shPlan:"basic", shBilling:"monthly" })) },
+    { key:"shopify", name:"Shopify", r:compute("shopify", Object.assign({}, base,
+        { adCpa:num("cmp-cpa-shopify"), ebCat:"most", etOffsite:0, shPlan:planParts[0], shBilling:planParts[1] })) }
+  ];
+  var winner = channels.reduce(function(a,b){ return b.r.profit > a.r.profit ? b : a; });
+  $("cmp-grid").innerHTML = channels.map(function(c){
+    var fees = c.r.deducted + c.r.billed + c.r.overhead;
+    return "<article class=\"cmpcard" + (c === winner ? " winner" : "") + "\">" +
+      "<h3>" + c.name + (c === winner ? "<span class=\"win\">Best at your numbers</span>" : "") + "</h3>" +
+      "<div class=\"per\">" + money(c.r.profit) + "</div><div style=\"color:var(--muted)\">profit per order, after ads</div>" +
+      "<dl><dt>Profit / month (" + orders + " orders)</dt><dd>" + money(c.r.profit*orders) + "</dd>" +
+      "<dt>Platform fees" + (c.r.overhead>0 ? " + plan" : "") + " / order</dt><dd>" + money(fees) + "</dd>" +
+      "<dt>Ad cost / order (your CPA)</dt><dd>" + money(c.key==="ebay"?num("cmp-cpa-ebay"):c.key==="etsy"?num("cmp-cpa-etsy"):num("cmp-cpa-shopify")) + "</dd>" +
+      "<dt>Estimated payout</dt><dd>" + money(c.r.payout) + "</dd></dl>" +
+      (c.key === "shopify" ? "<span class=\"taxnote\">Shopify payout includes collected sales tax — that tax is yours to remit, so it is not profit.</span>" : "") +
+      "</article>";
+  }).join("");
+
+  var shop = channels[2].r, planMonthly = SHOPIFY_PLANS[planParts[0]][planParts[1]];
+  var bestMkt = Math.max(channels[0].r.profit, channels[1].r.profit);
+  var bestMktName = channels[0].r.profit >= channels[1].r.profit ? "eBay" : "Etsy";
+  var shopPrePlan = shop.profit + planMonthly/orders;
+  var text;
+  if(shopPrePlan <= bestMkt){
+    text = "At your ad costs, Shopify never overtakes " + bestMktName + " on this product: even before the " +
+      money(planMonthly) + "/mo plan, a Shopify order keeps " + money(shopPrePlan) + " vs " + money(bestMkt) +
+      " on " + bestMktName + ". Cheaper fees don't beat expensive traffic — lower the Shopify CPA or keep the marketplaces.";
+  } else {
+    var cross = Math.ceil(planMonthly / (shopPrePlan - bestMkt));
+    text = "Shopify keeps " + money(shopPrePlan) + " per order before the plan vs " + money(bestMkt) + " on " +
+      bestMktName + ", so it overtakes " + bestMktName + " from about " + cross + " orders/month at your ad costs " +
+      "(plan " + money(planMonthly) + "/mo spread thinner as volume grows). You entered " + orders +
+      " orders/month — currently " + winner.name + " wins.";
+  }
+  $("cmp-verdict").textContent = text;
+}
+
+/* ---------- payout diagnostic (fixed rules) ---------- */
+function renderDiag(){
+  var plat = $("dg-plat").value;
+  var total = num("dg-ordertotal"), tax = num("dg-tax"), ship = num("dg-shipcharged");
+  var adRate = num("dg-adrate"), qty = Math.max(1, Math.round(num("dg-qty")));
+  var gap = num("dg-expected") - num("dg-actual");
+  var c = [];
+  function cand(title, amount, explain, billedToAccount){ if(amount > 0.005) c.push({title:title, amount:amount, explain:explain, billed:!!billedToAccount}); }
+
+  if(plat === "ebay"){
+    cand("Final value fee charged on sales tax", total>=0 ? tax*.136 : 0,
+      "eBay's % applies to price + shipping + sales tax (13.6% shown; scale it if your category differs). Many estimates forget the tax part.");
+    cand("Final value fee charged on shipping you charged", ship*.136,
+      "Shipping charged to the buyer is in the fee base too — free-shipping listings bake it into the price instead.");
+    cand("Promoted Listings fee", (total+tax)*adRate/100,
+      "General ads take your ad rate % of the total sale incl. tax when the item sells within 30 days of an ad click.");
+    cand("Per-order fee", (total+tax) <= 10 ? 0.30 : 0.40, "Flat $0.30 (orders ≤ $10) or $0.40 (over $10), on top of the percentage.");
+    cand("Below Standard surcharge", (total+tax)*.06, "+6 pts on the total sale the month after a Below Standard evaluation (+7 after 4+ months).");
+    cand("Insertion fee", 0.35, "After 250 zero-insertion-fee listings/month, most categories cost $0.35 per listing, sold or not.", true);
+  } else if(plat === "etsy"){
+    cand("Offsite Ads fee", Math.min(100, total*adRate/100),
+      "15% (or 12% for $10k+ shops) of the order total on attributed orders, capped at $100 — check Marketing → Offsite Ads.");
+    cand("Listing renewals for quantity", 0.20*qty,
+      "$0.20 per unit: a multi-quantity listing renews after each unit sells, plus every 4 months.", true);
+    cand("Fees on shipping you charged", ship*(.065+.03),
+      "Transaction fee (6.5%) and processing (3%) both apply to shipping charged to the buyer.");
+    cand("Payment processing on sales tax", tax*.03,
+      "US transaction fee skips sales tax, but processing (3% + $0.25) is assessed on the total including tax.");
+    cand("Payment processing fixed fee", 0.25, "The flat $0.25 per order, easy to forget on small orders.");
+  } else {
+    cand("Third-party provider fee", (total+tax)*.02,
+      "2% on Basic (1% Grow, 0.6% Advanced) when you don't use Shopify Payments, on top of your provider's fee.");
+    cand("Card fee on sales tax & shipping", (tax+ship)*.029,
+      "Shopify Payments % applies to the whole order total incl. tax and shipping (2.9% Basic shown).");
+    cand("Card fixed fee", 0.30, "Flat $0.30 per online order with Shopify Payments.");
+  }
+  cand("Discount / coupon you offered", num("dg-discount"),
+    "A discount reduces what you receive; platform % fees usually apply to the discounted amount, so the gap is close to the discount itself.");
+  cand("Refund / partial refund", num("dg-refund"),
+    "Refunds come back out of payouts; fee credits may lag or be partial — compare against the order's timeline.");
+
+  /* Fees billed to the account never reduce this payout, so they are
+     listed separately and excluded from single-line and combination matching. */
+  var accountCharges = c.filter(function(x){ return x.billed; });
+  c = c.filter(function(x){ return !x.billed; });
+  c.sort(function(a,b){ return Math.abs(a.amount-gap) - Math.abs(b.amount-gap); });
+  /* Test combinations of 2-3 lines: gaps are often several small fees. */
+  var bestCombo = null;
+  if(gap > 0.005){
+    for(var i=0;i<c.length;i++) for(var j=i+1;j<c.length;j++){
+      var combos = [[c[i],c[j]]];
+      for(var k=j+1;k<c.length;k++) combos.push([c[i],c[j],c[k]]);
+      combos.forEach(function(combo){
+        var sum = combo.reduce(function(a,x){ return a+x.amount; },0);
+        if(!bestCombo || Math.abs(sum-gap) < Math.abs(bestCombo.sum-gap))
+          bestCombo = {items:combo, sum:sum};
+      });
+    }
+  }
+  var tol = Math.max(0.50, gap*0.10);
+  var comboMatches = bestCombo && Math.abs(bestCombo.sum-gap) <= tol;
+  var bestSingleDiff = c.length ? Math.abs(c[0].amount-gap) : Infinity;
+  var showCombo = comboMatches && Math.abs(bestCombo.sum-gap) < bestSingleDiff;
+  $("dg-gap").textContent = gap > 0.005
+    ? "Gap to explain: you received " + money(gap) + " less than expected."
+    : gap < -0.005
+      ? "You received " + money(-gap) + " more than expected — a fee credit or a lower fee base may explain it. Candidates below are sized for a shortfall."
+      : "Expected and actual match. Nothing to explain on this order.";
+  var anyMatch = false;
+  var comboHtml = showCombo
+    ? "<li><b>Combination that explains it:</b> " +
+      bestCombo.items.map(function(x){ return x.title + " (" + money(x.amount) + ")"; }).join(" + ") +
+      " = <span class=\"amt\">" + money(bestCombo.sum) + "</span>" +
+      "<span class=\"match\">Matches your gap</span>" +
+      "<br><span style=\"color:var(--muted)\">Several smaller lines together, not one big fee. Verify each in your platform fee report.</span></li>"
+    : "";
+  if(showCombo) anyMatch = true;
+  $("dg-out").innerHTML = comboHtml + c.slice(0,6).map(function(x){
+    var match = gap > 0.005 && Math.abs(x.amount-gap) <= Math.max(0.50, gap*0.10);
+    if(match) anyMatch = true;
+    return "<li><b>" + x.title + "</b> — about <span class=\"amt\">" + money(x.amount) + "</span>" +
+      (match ? "<span class=\"match\">Matches your gap</span>" : "") +
+      "<br><span style=\"color:var(--muted)\">" + x.explain + "</span></li>";
+  }).join("") + (gap > 0.005 && !anyMatch
+    ? "<li><b>No single line or 2–3 line combination matches.</b>" +
+      (bestCombo ? " The closest combination totals " + money(bestCombo.sum) + " vs your " + money(gap) + " gap." : "") +
+      " Check for a category rate different from the one assumed here, then verify in your platform fee report.</li>"
+    : "") + accountCharges.map(function(x){
+    return "<li><b>" + x.title + "</b> — about <span class=\"amt\">" + money(x.amount) + "</span>" +
+      "<span class=\"match\" style=\"background:var(--muted)\">Account charge — not from payout</span>" +
+      "<br><span style=\"color:var(--muted)\">" + x.explain +
+      " Billed to your account rather than deducted from this payout, so it can explain an account charge but not a smaller payout, and it is excluded from the combinations above.</span></li>";
+  }).join("");
+}
+
+/* ---------- export ---------- */
+var toastTimer;
+function showToast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 3600);
+}
+function optionRows(){
+  var o = lastResult.inputs, rows = [
+    ["Selling price per item" + (lastResult.mode === "price" ? " (resolved minimum)" : ""), money(o.price)],
+    ["Quantity", String(Math.max(1, Math.round(o.qty || 1)))],
+    ["Shipping charged to buyer", money(o.shipCharged)],
+    ["Sales tax collected", money(o.tax)],
+    ["Product cost per item", money(o.cost)],
+    ["Shipping you pay", money(o.shipPaid)],
+    ["Packaging & other costs", money(o.other)],
+    ["Ad cost per order (CPA)", money(lastResult.mode === "cpa" ? lastResult.bigVal : o.adCpa)]
+  ];
+  if(lastResult.target != null) rows.push(["Target profit per order", money(lastResult.target)]);
+  if(lastResult.keep != null) rows.push(["Profit to keep per order", money(lastResult.keep)]);
+  function selText(id){ var el = $(id); return el.options[el.selectedIndex].text; }
+  if(lastResult.plat === "ebay"){
+    rows.push(["eBay category", selText("eb-cat")]);
+    if(o.ebCat === "custom") rows.push(["eBay custom final value fee rate", o.ebCustom + "%"]);
+    rows.push(["eBay Promoted Listings rate", o.ebPromoted + "%"]);
+    rows.push(["eBay insertion fee entered", money(o.ebInsertion)]);
+    rows.push(["eBay seller standing", selText("eb-standing")]);
+  } else if(lastResult.plat === "etsy"){
+    rows.push(["Etsy gift wrap charged", money(o.giftWrap)]);
+    rows.push(["Etsy Offsite Ads", selText("et-offsite")]);
+    rows.push(["Etsy currency conversion rate", o.etConversion + "%"]);
+  } else {
+    rows.push(["Shopify plan", selText("sh-plan")]);
+    rows.push(["Shopify billing", selText("sh-billing")]);
+    rows.push(["Shopify orders per month", String(o.shOrders)]);
+    rows.push(["Shopify apps & monthly overhead", money(o.shApps)]);
+    rows.push(["Shopify payment provider", selText("sh-pay")]);
+    if(o.shPay === "third"){
+      rows.push(["Third-party provider rate", o.shProvRate + "%"]);
+      rows.push(["Third-party provider fixed fee", money(o.shProvFixed)]);
+    }
+  }
+  return rows;
+}
+function resultText(){
+  if(!lastResult) return "";
+  var lines = ["FeesExplained — " + lastResult.plat + " (" + lastResult.mode + ")",
+               lastResult.bigLabel + ": " + money(lastResult.bigVal)];
+  lastResult.dl.forEach(function(r){ lines.push(r[0] + ": " + r[1]); });
+  lines.push("Inputs & platform options:");
+  optionRows().forEach(function(r){ lines.push("- " + r[0] + ": " + r[1]); });
+  lines.push("Fee breakdown:");
+  lastResult.lines.forEach(function(l){ lines.push("- " + l.label + ": -" + money(l.amount) + (l.base ? " (" + l.base + ")" : "")); });
+  lines.push(lastResult.verdict);
+  lines.push("Rates checked Dec 22, 2026. Estimate only.");
+  return lines.join("\n");
+}
+$("btn-copy").addEventListener("click", function(){
+  var text = resultText();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); showToast("Result copied."); }
+    catch(e){ showToast("Copy failed here — use Download CSV instead."); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ showToast("Result copied."); }, fallback);
+  } else fallback();
+});
+$("btn-csv").addEventListener("click", function(){
+  if(!lastResult) return;
+  function esc(s){ return '"' + String(s).replace(/"/g,'""') + '"'; }
+  var rows = [["section","item","value"],
+    ["result", lastResult.bigLabel, lastResult.bigVal.toFixed(2)],
+    ["meta","platform",lastResult.plat],["meta","mode",lastResult.mode],
+    ["meta","rates_checked","2026-12-22"]];
+  lastResult.dl.forEach(function(r){ rows.push(["result", r[0], r[1]]); });
+  lastResult.lines.forEach(function(l){ rows.push(["fee", l.label, (-l.amount).toFixed(2)]); });
+  var o = lastResult.inputs;
+  [["selling_price_per_item_resolved",o.price],["qty",o.qty],["shipping_charged",o.shipCharged],["sales_tax",o.tax],
+   ["product_cost_per_item",o.cost],["shipping_paid",o.shipPaid],["other_costs",o.other],
+   ["ad_cpa", lastResult.mode === "cpa" ? lastResult.bigVal : o.adCpa]
+  ].forEach(function(r){ rows.push(["input", r[0], r[1]]); });
+  if(lastResult.target != null) rows.push(["input","target_profit_per_order",lastResult.target]);
+  if(lastResult.keep != null) rows.push(["input","profit_to_keep_per_order",lastResult.keep]);
+  optionRows().forEach(function(r){ rows.push(["option", r[0], r[1]]); });
+  var csv = rows.map(function(r){ return r.map(esc).join(","); }).join("\n");
+  var blob = new Blob([csv], {type:"text/csv"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "feesexplained-" + lastResult.plat + "-result.csv";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  showToast("CSV downloaded — generated on your device, no email asked.");
+});
+
+/* ---------- wiring ---------- */
+document.querySelectorAll("[data-plat]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("[data-plat]").forEach(function(b){ b.setAttribute("aria-selected","false"); });
+    btn.setAttribute("aria-selected","true");
+    state.plat = btn.dataset.plat;
+    ["ebay","etsy","shopify"].forEach(function(p){ $("opts-"+p).hidden = p !== state.plat; });
+    renderMain();
+  });
+});
+document.querySelectorAll("[data-mode]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("[data-mode]").forEach(function(b){ b.setAttribute("aria-selected","false"); });
+    btn.setAttribute("aria-selected","true");
+    state.mode = btn.dataset.mode;
+    $("f-price").hidden = state.mode === "price";
+    $("f-adcpa").hidden = state.mode === "cpa";
+    $("f-target").hidden = state.mode !== "price";
+    $("f-keep").hidden = state.mode !== "cpa";
+    renderMain();
+  });
+});
+document.querySelectorAll("#calculator input, #calculator select").forEach(function(el){
+  el.addEventListener("input", renderMain); el.addEventListener("change", renderMain);
+});
+document.querySelectorAll("#compare input, #compare select").forEach(function(el){
+  el.addEventListener("input", renderCompare); el.addEventListener("change", renderCompare);
+});
+document.querySelectorAll("#payout-check input, #payout-check select").forEach(function(el){
+  el.addEventListener("input", renderDiag); el.addEventListener("change", renderDiag);
+});
+document.querySelectorAll('input[type="number"]').forEach(function(el){
+  el.addEventListener("change", function(){
+    var v = parseFloat(el.value);
+    if(isNaN(v)) return;
+    if(el.min !== "" && v < parseFloat(el.min)) el.value = el.min;
+    if(el.max !== "" && v > parseFloat(el.max)) el.value = el.max;
+  });
+});
+renderMain(); renderCompare(); renderDiag();
+</script>
+</body>
+</html>
